@@ -1,0 +1,440 @@
+
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--azul:#06457e;--cyan:#02c2fe;--bg:#f3f3f3;--dark:#333;--white:#fff}
+.db{font-family:'Nunito',sans-serif;background:#f3f3f3;color:#333;padding-bottom:32px}
+
+/* HEADER */
+.hdr{background:#06457e;padding:16px 22px 14px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.hdr-left{display:flex;align-items:center;gap:14px}
+
+.hdr-titles{display:flex;flex-direction:column;gap:1px}
+.hdr-tag{font-size:9px;font-weight:800;color:#02c2fe;letter-spacing:1.5px;text-transform:uppercase}
+.hdr-main{font-size:16px;font-weight:900;color:#fff;line-height:1.1}
+.hdr-sub{font-size:11px;color:rgba(255,255,255,0.6);font-weight:600;margin-top:1px}
+.hdr-right{text-align:right}
+.hdr-dates{font-size:11px;color:rgba(255,255,255,0.55);font-weight:600}
+.hdr-powered{font-size:10px;color:#02c2fe;font-weight:700;margin-top:3px}
+
+/* LEYENDA OPORTUNIDADES */
+.opp-legend{display:flex;flex-wrap:wrap;gap:8px;padding:12px 20px;background:#fff;border-bottom:1px solid #e8e8e8}
+.opp-chip{display:flex;align-items:center;gap:5px;font-size:11px;font-weight:700;padding:4px 10px;border-radius:20px}
+.opp-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.opp-noon{background:#fff8e1;color:#b36b00}.opp-noon .opp-dot{background:#f9a825}
+.opp-after{background:#e8f5e9;color:#2e7d32}.opp-after .opp-dot{background:#43a047}
+.opp-prime{background:#fce4ec;color:#b71c1c}.opp-prime .opp-dot{background:#e53935}
+.opp-night{background:#e8eaf6;color:#283593}.opp-night .opp-dot{background:#3949ab}
+.opp-wknd{background:#f3e5f5;color:#6a1b9a}.opp-wknd .opp-dot{background:#8e24aa}
+.opp-col{background:#e3f2fd;color:#06457e}.opp-col .opp-dot{background:#06457e}
+
+/* KPI */
+.kpi-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:12px 20px 0}
+.kpi{background:#fff;border-radius:10px;padding:12px 14px;border-top:3px solid #06457e;text-align:center}
+.kpi-val{font-size:24px;font-weight:900;color:#06457e}
+.kpi-lbl{font-size:10px;color:#888;font-weight:700;text-transform:uppercase;letter-spacing:0.3px;margin-top:2px}
+.kpi.k2{border-top-color:#02c2fe}.kpi.k2 .kpi-val{color:#0198c7}
+.kpi.k3{border-top-color:#e53935}.kpi.k3 .kpi-val{color:#b71c1c}
+.kpi.k4{border-top-color:#43a047}.kpi.k4 .kpi-val{color:#2e7d32}
+
+/* CONTROLES */
+.ctrl-row{display:flex;gap:6px;padding:12px 20px 0;flex-wrap:wrap;align-items:center}
+.ctrl-lbl{font-size:10px;font-weight:800;color:#999;text-transform:uppercase;letter-spacing:0.4px;margin-right:2px}
+.pill{padding:5px 12px;border-radius:20px;border:1.5px solid #ddd;font-size:11px;font-weight:800;cursor:pointer;background:#fff;color:#555;font-family:'Nunito',sans-serif}
+.pill.act-blue{background:#06457e;color:#fff;border-color:#06457e}
+.pill.act-cyan{background:#02c2fe;color:#06457e;border-color:#02c2fe}
+.pill.act-red{background:#e53935;color:#fff;border-color:#e53935}
+.pill.act-purple{background:#8e24aa;color:#fff;border-color:#8e24aa}
+.srch{position:relative;margin-left:auto}
+.srch input{padding:5px 10px 5px 28px;border-radius:20px;border:1.5px solid #ddd;font-size:11px;font-family:'Nunito',sans-serif;background:#fff;color:#333;outline:none;width:150px}
+.srch i{position:absolute;left:8px;top:50%;transform:translateY(-50%);font-size:13px;color:#bbb;pointer-events:none}
+
+/* GRID */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(295px,1fr));gap:10px;padding:12px 20px 8px}
+
+/* CARD */
+.card{background:#fff;border-radius:12px;border:1px solid #e8e8e8;overflow:hidden;transition:.12s}
+.card:hover{border-color:#02c2fe}
+.card.c-col{border:2px solid #06457e}
+.card.c-feat{border:2px solid #e53935}
+.card.c-col.c-feat{border:2px solid #06457e;background:#f0f7ff}
+.card.c-wknd{border-left:4px solid #8e24aa}
+.card.c-col.c-wknd{border:2px solid #06457e;border-left:4px solid #06457e}
+
+/* OPP BANNER */
+.opp-banner{padding:7px 12px;display:flex;align-items:center;gap:7px;font-size:11px;font-weight:800}
+.opp-icon{font-size:13px}
+.opp-noon-b{background:#fff8e1;color:#b36b00}
+.opp-after-b{background:#e8f5e9;color:#2e7d32}
+.opp-prime-b{background:#fce4ec;color:#c62828}
+.opp-night-b{background:#e8eaf6;color:#283593}
+
+/* CARD BODY */
+.card-head{padding:8px 12px 0;display:flex;justify-content:space-between;align-items:flex-start}
+.grp-pill{font-size:10px;font-weight:800;padding:2px 8px;border-radius:4px;background:#f3f3f3;color:#888}
+.grp-K{background:#e3f2fd;color:#06457e}
+.badges{display:flex;gap:3px;flex-wrap:wrap;justify-content:flex-end}
+.bdg{font-size:9px;font-weight:800;padding:2px 6px;border-radius:4px}
+.bdg-col{background:#e3f2fd;color:#06457e}
+.bdg-feat{background:#fde8e8;color:#b71c1c}
+.bdg-wknd{background:#f3e5f5;color:#6a1b9a}
+.bdg-clave{background:#06457e;color:#fff}
+
+.card-body{padding:6px 12px 12px}
+.match-name{font-size:14px;font-weight:900;color:#06457e;line-height:1.2;margin-bottom:4px}
+.c-col .match-name{color:#06457e}
+.time-row{display:flex;align-items:center;gap:6px;margin-bottom:3px}
+.tchip{font-size:13px;font-weight:900;padding:3px 10px;border-radius:6px;background:#06457e;color:#fff;font-family:'Nunito',sans-serif}
+.tchip.tcol{background:#02c2fe;color:#06457e}
+.date-t{font-size:11px;color:#888;font-weight:700}
+.sede-t{font-size:11px;color:#aaa;font-weight:600;margin-bottom:5px}
+.sede-t i{font-size:11px;vertical-align:-1px}
+
+/* OPP BOX */
+.opp-box{background:#f8f9fa;border-radius:8px;padding:7px 10px;margin-top:4px;border-left:3px solid #06457e}
+.opp-title{font-size:10px;font-weight:800;color:#06457e;text-transform:uppercase;letter-spacing:0.3px;margin-bottom:3px;display:flex;align-items:center;gap:4px}
+.opp-items{display:flex;flex-wrap:wrap;gap:3px}
+.opp-tag{font-size:10px;font-weight:700;padding:2px 7px;border-radius:12px;background:#e3f2fd;color:#06457e}
+.opp-tag.ot-food{background:#fff8e1;color:#b36b00}
+.opp-tag.ot-drink{background:#fce4ec;color:#c62828}
+.opp-tag.ot-promo{background:#e8f5e9;color:#2e7d32}
+.opp-tag.ot-event{background:#f3e5f5;color:#6a1b9a}
+
+/* CHANNELS */
+.channels{display:flex;flex-wrap:wrap;gap:3px;margin-top:6px}
+.ch{font-size:9px;padding:2px 6px;border-radius:3px;font-weight:700}
+.ch-ds{background:#06457e;color:#fff}
+.ch-gol{background:#e3f2fd;color:#06457e}
+.ch-rcn{background:#e0faff;color:#0198c7}
+.ch-win{background:#f3f3f3;color:#555}
+.ch-dis{background:#f3f3f3;color:#555}
+
+.no-res{padding:36px 20px;text-align:center;color:#bbb;font-size:14px;font-weight:700}
+.section-tag{padding:8px 20px 0;font-size:10px;font-weight:800;color:#bbb;text-transform:uppercase;letter-spacing:0.4px}
+.kpi-showing{font-size:11px;color:#888;font-weight:700;padding:8px 20px 0;text-align:right}
+</style>
+
+<h2 style="position:absolute;width:1px;height:1px;overflow:hidden">GHL Hoteles — Calendario Oficial Mundial 2026, Fase de Grupos, Horario Colombia</h2>
+
+<div class="db">
+
+  <div class="hdr">
+    <div class="hdr-left">
+      
+      <div class="hdr-titles">
+        <span class="hdr-tag">Guía comercial · Fase de grupos</span>
+        <span class="hdr-main">Mundial 2026</span>
+        <span class="hdr-sub">Horario Colombia (COT) · Oportunidades comerciales</span>
+      </div>
+    </div>
+    <div class="hdr-right">
+      <div class="hdr-dates">11 Jun – 27 Jun 2026</div>
+      <div class="hdr-powered">Transformando la hotelería en Latinoamérica</div><div class="hdr-powered" style="color:rgba(255,255,255,.6)">Documento de uso interno · GHL Hoteles</div>
+    </div>
+  </div>
+<div style="background:#fff;margin:12px 20px 0;border-radius:10px;padding:18px 20px;border-left:4px solid #06457e">
+<div style="font-size:22px;font-weight:900;color:#06457e;margin-bottom:8px">Guía Comercial Mundial 2026 para Hoteles GHL</div>
+<div style="font-size:14px;line-height:1.5;color:#555">
+Esta guía interactiva reúne los principales partidos de la fase de grupos de la Mundial 2026. Su objetivo es ayudar a cada hotel a identificar los encuentros que mejor se adapten a su estrategia comercial, operación y perfil de huéspedes. Utiliza los filtros para explorar los partidos por grupo, encuentros destacados, partidos de Colombia, selecciones sudamericanas y jornadas de fin de semana o festivos.
+</div>
+</div>
+
+
+  <div class="kpi-bar">
+    <div class="kpi"><div class="kpi-val">72</div><div class="kpi-lbl">Partidos totales</div></div>
+    <div class="kpi k2"><div class="kpi-val" id="kpi-dest">10</div><div class="kpi-lbl">Partidos clave</div></div>
+    <div class="kpi k3"><div class="kpi-val">3</div><div class="kpi-lbl">Colombia juega</div></div>
+    <div class="kpi k4"><div class="kpi-val" id="kpi-show">72</div><div class="kpi-lbl">Mostrando</div></div>
+  </div>
+
+  <div class="ctrl-row">
+    <span class="ctrl-lbl">Grupo</span>
+    <button class="pill act-blue" onclick="fG('ALL',this)">Todos</button>
+    <button class="pill" onclick="fG('A',this)">A</button>
+    <button class="pill" onclick="fG('B',this)">B</button>
+    <button class="pill" onclick="fG('C',this)">C</button>
+    <button class="pill" onclick="fG('D',this)">D</button>
+    <button class="pill" onclick="fG('E',this)">E</button>
+    <button class="pill" onclick="fG('F',this)">F</button>
+    <button class="pill" onclick="fG('G',this)">G</button>
+    <button class="pill" onclick="fG('H',this)">H</button>
+    <button class="pill" onclick="fG('I',this)">I</button>
+    <button class="pill" onclick="fG('J',this)">J</button>
+    <button class="pill" onclick="fG('K',this)">K</button>
+    <button class="pill" onclick="fG('L',this)">L</button>
+  </div>
+  <div class="ctrl-row" style="padding-top:6px">
+    <span class="ctrl-lbl">Ver</span>
+    <button class="pill act-blue" id="bt0" onclick="fT('ALL',this)">Todos</button>
+    <button class="pill" id="bt1" onclick="fT('FEAT',this)">Solo clave</button>
+    <button class="pill" id="bt2" onclick="fT('COL',this)">Colombia</button>
+    <button class="pill" id="bt3" onclick="fT('SUD',this)">Sudamericanos</button>
+    <button class="pill" id="bt4" onclick="fT('WKND',this)">Fin de semana y festivos</button>
+    <div class="srch"><i class="ti ti-search" aria-hidden="true"></i><input type="text" placeholder="Buscar equipo o sede..." oninput="fS(this.value)"></div>
+  </div>
+
+  <div class="opp-legend">
+    <div class="opp-chip opp-noon"><div class="opp-dot"></div>Mediodía: Almuerzo + Parrilla</div>
+    <div class="opp-chip opp-after"><div class="opp-dot"></div>Tarde: Licores + Picadas grupales</div>
+    <div class="opp-chip opp-prime"><div class="opp-dot"></div>Prime-time: Cubetazo + Happy hour</div>
+    <div class="opp-chip opp-night"><div class="opp-dot"></div>Noche: Bar nocturno + Cocteles</div>
+    <div class="opp-chip opp-wknd"><div class="opp-dot"></div>Fin de semana: Alta demanda</div>
+    <div class="opp-chip opp-col"><div class="opp-dot"></div>Colombia juega</div>
+  </div>
+
+  <div class="section-tag" id="sec-tag"></div>
+  <div class="kpi-showing" id="kpi-showing-txt"></div>
+  <div class="grid" id="grid"></div>
+  <div class="no-res" id="no-res" style="display:none">Sin resultados</div>
+</div>
+
+<script>
+
+function oppData(h,isCol){
+  const [time,mer]=h.split(' ');
+  const [hr]=time.split(':').map(Number);
+  let hour=hr;
+  if(mer==='PM'&&hr!==12) hour+=12;
+  if(mer==='AM'&&hr===12) hour=0;
+
+  if(hour>=11 && hour<14){
+    return {banner:'opp-noon-b',icon:'sun',label:'☀️ Almuerzo Mundialero',tags:[
+      {t:'Menú Parrilla',c:'ot-food'},
+      {t:'Almuerzo Mundialero',c:'ot-food'},
+      {t:'Menú Ejecutivo Especial',c:'ot-food'},
+      {t:'Platos Mundialistas',c:'ot-food'},
+      {t:'Combo Almuerzo + Bebida',c:'ot-promo'},
+      {t:'Reserva Corporativa',c:'ot-event'},
+      {t:'Almuerzo Grupal',c:'ot-event'},
+      {t:'Pantallas en Restaurante',c:'ot-event'},
+      {t:'Impulso Carta Restaurante',c:'ot-promo'},
+      {t:'Postre Temático Mundial',c:'ot-food'}
+    ]};
+  }
+
+  if(hour>=14 && hour<17){
+    return {banner:'opp-after-b',icon:'chart-bar',label:'🍻 Tarde de Consumo',tags:[
+      {t:'Tabla de Picadas',c:'ot-food'},
+      {t:'Promo Cerveza',c:'ot-drink'},
+      {t:'Promo Destilados',c:'ot-drink'},
+      {t:'Cocteles Compartidos',c:'ot-drink'},
+      {t:'After Office Mundial',c:'ot-event'},
+      {t:'Consumo por Grupos',c:'ot-event'},
+      {t:'Reserva de Mesa',c:'ot-event'},
+      {t:'Happy Hour Anticipado',c:'ot-drink'},
+      {t:'Combo Picada + Bebidas',c:'ot-promo'},
+      {t:'Experiencia para Empresas',c:'ot-event'}
+    ]};
+  }
+
+  if(hour>=17 && hour<20){
+    const tags=[
+      {t:'Happy Hour',c:'ot-drink'},
+      {t:'Cubetazo',c:'ot-drink'},
+      {t:'Cocteles Firma',c:'ot-drink'},
+      {t:'Evento Especial',c:'ot-event'},
+      {t:'Pantalla Principal',c:'ot-event'},
+      {t:'Paquete Grupos',c:'ot-promo'},
+      {t:'Promoción Mundialista',c:'ot-promo'},
+      {t:'Activación de Marca',c:'ot-event'},
+      {t:'Concurso de Pronósticos',c:'ot-event'}
+    ];
+    if(isCol) tags.push({t:'Experiencia Tricolor',c:'ot-event'});
+    return {banner:'opp-prime-b',icon:'star',label:'⭐ Prime Time',tags};
+  }
+
+  const tags=[
+    {t:'Bar Nocturno',c:'ot-drink'},
+    {t:'Cubetazo de Cervezas',c:'ot-drink'},
+    {t:'Coctelería Premium',c:'ot-drink'},
+    {t:'Cena Mundialera',c:'ot-food'},
+    {t:'Combo Pareja',c:'ot-promo'},
+    {t:'Reserva VIP',c:'ot-event'},
+    {t:'Viewing Party',c:'ot-event'},
+    {t:'Música en Vivo',c:'ot-event'},
+    {t:'Consumo Premium',c:'ot-drink'},
+    {t:'Late Night Experience',c:'ot-promo'}
+  ];
+  if(isCol){
+    tags.push({t:'Noche Tricolor',c:'ot-event'});
+    tags.push({t:'Promo Tricolor',c:'ot-drink'});
+    tags.push({t:'Viewing Party Colombia',c:'ot-event'});
+  }
+  return {banner:'opp-night-b',icon:'moon',label:'🌙 Noche Bar',tags};
+}
+
+
+function chCls(ch){
+  if(ch==='DSports') return 'ch ch-ds';
+  if(ch==='Gol Caracol') return 'ch ch-gol';
+  if(ch==='RCN Fútbol') return 'ch ch-rcn';
+  if(ch==='Win Sports') return 'ch ch-win';
+  return 'ch ch-dis';
+}
+
+const WKND_DAYS=['Sáb','Dom','Vie'];
+const HOLIDAYS=['Lun 15 jun','Lun 22 jun'];
+function isWeekend(d){return WKND_DAYS.some(w=>d.startsWith(w))||HOLIDAYS.includes(d);}
+
+const ALL=[
+  {g:"A",d:"Jue 11 jun",h:"2:00 PM",m:"México vs Sudáfrica",s:"Cd. de México",feat:true,col:false,ch:["DSports","Gol Caracol","RCN Fútbol","Disney+"]},
+  {g:"A",d:"Jue 11 jun",h:"9:00 PM",m:"Corea del Sur vs Rep. Checa",s:"Guadalajara",feat:false,col:false,ch:["DSports","Win Sports"]},
+  {g:"A",d:"Jue 18 jun",h:"11:00 AM",m:"Rep. Checa vs Sudáfrica",s:"Atlanta",feat:false,col:false,ch:["DSports"]},
+  {g:"A",d:"Jue 18 jun",h:"8:00 PM",m:"México vs Corea del Sur",s:"Guadalajara",feat:false,col:false,ch:["DSports","Win Sports"]},
+  {g:"A",d:"Mié 24 jun",h:"8:00 PM",m:"Rep. Checa vs México",s:"Cd. de México",feat:false,col:false,ch:["DSports","Win Sports"]},
+  {g:"A",d:"Mié 24 jun",h:"8:00 PM",m:"Sudáfrica vs Corea del Sur",s:"Monterrey",feat:false,col:false,ch:["DSports"]},
+  {g:"B",d:"Vie 12 jun",h:"2:00 PM",m:"Canadá vs Bosnia y Herz.",s:"Toronto",feat:false,col:false,ch:["DSports","Win Sports","Disney+"]},
+  {g:"B",d:"Sáb 13 jun",h:"2:00 PM",m:"Qatar vs Suiza",s:"San Francisco",feat:false,col:false,ch:["DSports","Win Sports"]},
+  {g:"B",d:"Jue 18 jun",h:"2:00 PM",m:"Suiza vs Bosnia y Herz.",s:"Los Ángeles",feat:false,col:false,ch:["DSports","Gol Caracol","RCN Fútbol","Disney+"]},
+  {g:"B",d:"Jue 18 jun",h:"5:00 PM",m:"Canadá vs Qatar",s:"Vancouver",feat:false,col:false,ch:["DSports"]},
+  {g:"B",d:"Mié 24 jun",h:"2:00 PM",m:"Suiza vs Canadá",s:"Vancouver",feat:false,col:false,ch:["DSports"]},
+  {g:"B",d:"Mié 24 jun",h:"2:00 PM",m:"Bosnia y Herz. vs Qatar",s:"Seattle",feat:false,col:false,ch:["DSports"]},
+  {g:"C",d:"Sáb 13 jun",h:"5:00 PM",m:"Brasil vs Marruecos",s:"Nueva York/NJ",feat:true,col:false,ch:["DSports","Gol Caracol","RCN Fútbol","Disney+"]},
+  {g:"C",d:"Sáb 13 jun",h:"8:00 PM",m:"Haití vs Escocia",s:"Boston",feat:false,col:false,ch:["DSports"]},
+  {g:"C",d:"Vie 19 jun",h:"5:00 PM",m:"Escocia vs Marruecos",s:"Boston",feat:false,col:false,ch:["DSports","Gol Caracol","RCN Fútbol"]},
+  {g:"C",d:"Vie 19 jun",h:"7:30 PM",m:"Brasil vs Haití",s:"Philadelphia",feat:false,col:false,ch:["DSports"]},
+  {g:"C",d:"Mié 24 jun",h:"5:00 PM",m:"Escocia vs Brasil",s:"Miami",feat:false,col:false,ch:["DSports","Gol Caracol","RCN Fútbol","Disney+"]},
+  {g:"C",d:"Mié 24 jun",h:"5:00 PM",m:"Marruecos vs Haití",s:"Atlanta",feat:false,col:false,ch:["DSports"]},
+  {g:"D",d:"Vie 12 jun",h:"8:00 PM",m:"EE.UU. vs Paraguay",s:"Los Ángeles",feat:true,col:false,ch:["DSports","Gol Caracol","RCN Fútbol","Disney+"]},
+  {g:"D",d:"Sáb 13 jun",h:"11:00 PM",m:"Australia vs Turquía",s:"Vancouver",feat:false,col:false,ch:["DSports"]},
+  {g:"D",d:"Vie 19 jun",h:"2:00 PM",m:"EE.UU. vs Australia",s:"Seattle",feat:false,col:false,ch:["DSports"]},
+  {g:"D",d:"Vie 19 jun",h:"10:00 PM",m:"Turquía vs Paraguay",s:"San Francisco",feat:false,col:false,ch:["DSports","Win Sports"]},
+  {g:"D",d:"Jue 25 jun",h:"9:00 PM",m:"Turquía vs EE.UU.",s:"Los Ángeles",feat:false,col:false,ch:["DSports"]},
+  {g:"D",d:"Jue 25 jun",h:"9:00 PM",m:"Paraguay vs Australia",s:"San Francisco",feat:false,col:false,ch:["DSports"]},
+  {g:"E",d:"Dom 14 jun",h:"12:00 PM",m:"Alemania vs Curazao",s:"Houston",feat:false,col:false,ch:["DSports"]},
+  {g:"E",d:"Dom 14 jun",h:"6:00 PM",m:"Costa de Marfil vs Ecuador",s:"Philadelphia",feat:false,col:false,ch:["DSports","Win Sports","Disney+"]},
+  {g:"E",d:"Sáb 20 jun",h:"3:00 PM",m:"Alemania vs Costa de Marfil",s:"Toronto",feat:false,col:false,ch:["DSports","Gol Caracol","RCN Fútbol","Disney+"]},
+  {g:"E",d:"Sáb 20 jun",h:"7:00 PM",m:"Ecuador vs Curazao",s:"Kansas City",feat:false,col:false,ch:["DSports","Win Sports","Disney+"]},
+  {g:"E",d:"Jue 25 jun",h:"3:00 PM",m:"Ecuador vs Alemania",s:"Nueva York/NJ",feat:true,col:false,ch:["DSports","Gol Caracol","RCN Fútbol","Disney+"]},
+  {g:"E",d:"Jue 25 jun",h:"3:00 PM",m:"Curazao vs Costa de Marfil",s:"Philadelphia",feat:false,col:false,ch:["DSports"]},
+  {g:"F",d:"Dom 14 jun",h:"2:00 PM",m:"Países Bajos vs Japón",s:"Dallas",feat:true,col:false,ch:["DSports","Gol Caracol","RCN Fútbol","Disney+"]},
+  {g:"F",d:"Dom 14 jun",h:"9:00 PM",m:"Suecia vs Túnez",s:"Monterrey",feat:false,col:false,ch:["DSports"]},
+  {g:"F",d:"Sáb 20 jun",h:"12:00 PM",m:"Países Bajos vs Suecia",s:"Houston",feat:false,col:false,ch:["DSports","Win Sports"]},
+  {g:"F",d:"Sáb 20 jun",h:"11:00 PM",m:"Túnez vs Japón",s:"Monterrey",feat:false,col:false,ch:["DSports"]},
+  {g:"F",d:"Jue 25 jun",h:"6:00 PM",m:"Túnez vs Países Bajos",s:"Kansas City",feat:false,col:false,ch:["DSports","Win Sports"]},
+  {g:"F",d:"Jue 25 jun",h:"6:00 PM",m:"Japón vs Suecia",s:"Dallas",feat:false,col:false,ch:["DSports"]},
+  {g:"G",d:"Lun 15 jun",h:"2:00 PM",m:"Bélgica vs Egipto",s:"Seattle",feat:false,col:false,ch:["DSports"]},
+  {g:"G",d:"Lun 15 jun",h:"8:00 PM",m:"Irán vs Nueva Zelanda",s:"Los Ángeles",feat:true,col:false,ch:["DSports"]},
+  {g:"G",d:"Dom 21 jun",h:"2:00 PM",m:"Bélgica vs Irán",s:"Los Ángeles",feat:false,col:false,ch:["DSports","Gol Caracol","RCN Fútbol","Disney+"]},
+  {g:"G",d:"Dom 21 jun",h:"8:00 PM",m:"Nueva Zelanda vs Egipto",s:"Vancouver",feat:false,col:false,ch:["DSports"]},
+  {g:"G",d:"Vie 26 jun",h:"10:00 PM",m:"Nueva Zelanda vs Bélgica",s:"Vancouver",feat:false,col:false,ch:["DSports"]},
+  {g:"G",d:"Vie 26 jun",h:"10:00 PM",m:"Egipto vs Irán",s:"Seattle",feat:false,col:false,ch:["DSports"]},
+  {g:"H",d:"Lun 15 jun",h:"11:00 AM",m:"España vs Cabo Verde",s:"Atlanta",feat:false,col:false,ch:["DSports","Gol Caracol","RCN Fútbol","Disney+"]},
+  {g:"H",d:"Lun 15 jun",h:"5:00 PM",m:"Arabia Saudita vs Uruguay",s:"Miami",feat:false,col:false,ch:["DSports","Win Sports","Disney+"]},
+  {g:"H",d:"Dom 21 jun",h:"11:00 AM",m:"España vs Arabia Saudita",s:"Atlanta",feat:false,col:false,ch:["DSports","Win Sports","Disney+"]},
+  {g:"H",d:"Dom 21 jun",h:"5:00 PM",m:"Uruguay vs Cabo Verde",s:"Miami",feat:false,col:false,ch:["DSports"]},
+  {g:"H",d:"Vie 26 jun",h:"7:00 PM",m:"Uruguay vs España",s:"Guadalajara",feat:true,col:false,ch:["DSports","Gol Caracol","RCN Fútbol","Disney+"]},
+  {g:"H",d:"Vie 26 jun",h:"7:00 PM",m:"Cabo Verde vs Arabia Saudita",s:"Houston",feat:false,col:false,ch:["DSports"]},
+  {g:"I",d:"Mar 16 jun",h:"2:00 PM",m:"Francia vs Senegal",s:"Nueva York/NJ",feat:false,col:false,ch:["DSports"]},
+  {g:"I",d:"Mar 16 jun",h:"5:00 PM",m:"Irak vs Noruega",s:"Boston",feat:false,col:false,ch:["DSports","Win Sports"]},
+  {g:"I",d:"Lun 22 jun",h:"4:00 PM",m:"Francia vs Irak",s:"Philadelphia",feat:false,col:false,ch:["DSports"]},
+  {g:"I",d:"Lun 22 jun",h:"7:00 PM",m:"Noruega vs Senegal",s:"Nueva York/NJ",feat:false,col:false,ch:["DSports","Win Sports"]},
+  {g:"I",d:"Vie 26 jun",h:"2:00 PM",m:"Noruega vs Francia",s:"Boston",feat:true,col:false,ch:["DSports","Win Sports"]},
+  {g:"I",d:"Vie 26 jun",h:"2:00 PM",m:"Senegal vs Irak",s:"Toronto",feat:false,col:false,ch:["DSports"]},
+  {g:"J",d:"Mar 16 jun",h:"8:00 PM",m:"Argentina vs Argelia",s:"Kansas City",feat:false,col:false,ch:["DSports","Gol Caracol","RCN Fútbol","Disney+"]},
+  {g:"J",d:"Mar 16 jun",h:"11:00 PM",m:"Austria vs Jordania",s:"San Francisco",feat:false,col:false,ch:["DSports"]},
+  {g:"J",d:"Lun 22 jun",h:"12:00 PM",m:"Argentina vs Austria",s:"Dallas",feat:false,col:false,ch:["DSports","Gol Caracol","RCN Fútbol","Disney+"]},
+  {g:"J",d:"Lun 22 jun",h:"10:00 PM",m:"Jordania vs Argelia",s:"San Francisco",feat:false,col:false,ch:["DSports"]},
+  {g:"J",d:"Sáb 27 jun",h:"9:00 PM",m:"Jordania vs Argentina",s:"Dallas",feat:false,col:false,ch:["DSports","Win Sports","Disney+"]},
+  {g:"J",d:"Sáb 27 jun",h:"9:00 PM",m:"Argelia vs Austria",s:"Kansas City",feat:false,col:false,ch:["DSports"]},
+  {g:"K",d:"Mié 17 jun",h:"12:00 PM",m:"Portugal vs Rep. Dem. Congo",s:"Houston",feat:false,col:false,ch:["DSports"]},
+  {g:"K",d:"Mié 17 jun",h:"9:00 PM",m:"Uzbekistán vs Colombia",s:"Cd. de México",feat:false,col:true,ch:["DSports","Gol Caracol","RCN Fútbol","Disney+"]},
+  {g:"K",d:"Mar 23 jun",h:"12:00 PM",m:"Portugal vs Uzbekistán",s:"Houston",feat:false,col:false,ch:["DSports","Win Sports"]},
+  {g:"K",d:"Mar 23 jun",h:"9:00 PM",m:"Colombia vs Rep. Dem. Congo",s:"Guadalajara",feat:false,col:true,ch:["DSports","Gol Caracol","RCN Fútbol","Disney+"]},
+  {g:"K",d:"Sáb 27 jun",h:"6:30 PM",m:"Colombia vs Portugal",s:"Miami",feat:true,col:true,ch:["DSports","Gol Caracol","RCN Fútbol","Disney+"]},
+  {g:"K",d:"Sáb 27 jun",h:"6:30 PM",m:"Rep. Dem. Congo vs Uzbekistán",s:"Atlanta",feat:false,col:false,ch:["DSports"]},
+  {g:"L",d:"Mié 17 jun",h:"3:00 PM",m:"Inglaterra vs Croacia",s:"Dallas",feat:true,col:false,ch:["DSports","Win Sports"]},
+  {g:"L",d:"Mié 17 jun",h:"6:00 PM",m:"Ghana vs Panamá",s:"Toronto",feat:false,col:false,ch:["DSports"]},
+  {g:"L",d:"Mar 23 jun",h:"3:00 PM",m:"Inglaterra vs Ghana",s:"Boston",feat:false,col:false,ch:["DSports"]},
+  {g:"L",d:"Mar 23 jun",h:"6:00 PM",m:"Panamá vs Croacia",s:"Toronto",feat:false,col:false,ch:["DSports"]},
+  {g:"L",d:"Sáb 27 jun",h:"4:00 PM",m:"Panamá vs Inglaterra",s:"Nueva York/NJ",feat:false,col:false,ch:["DSports"]},
+  {g:"L",d:"Sáb 27 jun",h:"4:00 PM",m:"Croacia vs Ghana",s:"Philadelphia",feat:false,col:false,ch:["DSports"]}
+];
+
+const SUDAMS=['Argentina','Brasil','Colombia','Ecuador','Paraguay','Uruguay'];
+let cG='ALL',cT='ALL',cS='';
+
+function fG(g,btn){
+  cG=g;
+  document.querySelectorAll('.ctrl-row:first-of-type .pill').forEach(b=>{b.classList.remove('act-blue','act-cyan','act-red','act-purple');});
+  btn.classList.add('act-blue');
+  render();
+}
+function fT(t,btn){
+  cT=t;
+  ['bt0','bt1','bt2','bt3','bt4'].forEach(id=>{
+    const b=document.getElementById(id);
+    b.classList.remove('act-blue','act-cyan','act-red','act-purple');
+  });
+  if(t==='ALL') btn.classList.add('act-blue');
+  else if(t==='FEAT') btn.classList.add('act-red');
+  else if(t==='COL') btn.classList.add('act-cyan');
+  else btn.classList.add('act-purple');
+  render();
+}
+function fS(v){cS=v.trim();render();}
+
+function render(){
+  const data=ALL.filter(m=>{
+    if(cG!=='ALL'&&m.g!==cG) return false;
+    if(cT==='FEAT'&&!m.feat) return false;
+    if(cT==='COL'&&!m.col) return false;
+    if(cT==='SUD'&&!SUDAMS.some(t=>m.m.includes(t))) return false;
+    if(cT==='WKND'&&!isWeekend(m.d)) return false;
+    if(cS){const q=cS.toLowerCase();if(!m.m.toLowerCase().includes(q)&&!m.s.toLowerCase().includes(q)) return false;}
+    return true;
+  });
+
+  document.getElementById('kpi-show').textContent=data.length;
+  document.getElementById('kpi-showing-txt').textContent=data.length+' partidos mostrados';
+  const grid=document.getElementById('grid');
+  const noRes=document.getElementById('no-res');
+  const tag=document.getElementById('sec-tag');
+
+  if(!data.length){grid.innerHTML='';noRes.style.display='block';tag.textContent='';return;}
+  noRes.style.display='none';
+  if(cT==='FEAT') tag.textContent='Partidos clave para GHL';
+  else if(cT==='COL') tag.textContent='Colombia en el Mundial 2026';
+  else if(cT==='SUD') tag.textContent='Selecciones sudamericanas';
+  else if(cT==='WKND') tag.textContent='Fin de semana y festivos';
+  else if(cG!=='ALL') tag.textContent='Grupo '+cG;
+  else tag.textContent='Fase de grupos — todos los partidos';
+
+  grid.innerHTML=data.map(m=>{
+    const wknd=isWeekend(m.d);
+    const opp=oppData(m.h,m.col,m.feat,wknd);
+    let cls='card';
+    if(m.col) cls+=' c-col';
+    if(m.feat) cls+=' c-feat';
+    if(wknd) cls+=' c-wknd';
+    const grpCls='grp-pill'+(m.g==='K'?' grp-K':'');
+    const timeCls='tchip'+(m.col?' tcol':'');
+    const isSud=SUDAMS.some(t=>m.m.includes(t));
+    const election=m.d==='Dom 21 jun';
+    const badgesHtml=(m.feat?'<span class="bdg bdg-feat">Clave</span>':'')+(isSud?'<span class="bdg bdg-wknd">Sudamericanos</span>':'')
+      +(m.col?'<span class="bdg bdg-col">Colombia</span>':'')
+      +(wknd?'<span class="bdg bdg-wknd">Fin de semana</span>':'')
+      +(m.feat&&m.col?'<span class="bdg bdg-clave">Top GHL</span>':'');
+    const tagsHtml=opp.tags.map(t=>`<span class="opp-tag ${t.c}">${t.t}</span>`).join('');
+    return`<div class="${cls}">
+      <div class="opp-banner ${opp.banner}"><i class="ti ti-${opp.icon} opp-icon" aria-hidden="true"></i>${opp.label}</div>
+      <div class="card-head">
+        <span class="${grpCls}">Grupo ${m.g}</span>
+        <div class="badges">${badgesHtml}</div>
+      </div>
+      <div class="card-body">
+        <div class="match-name">${m.m}</div>
+        <div class="time-row"><span class="${timeCls}">${m.h}</span><span class="date-t">${m.d}</span></div>
+        <div class="sede-t"><i class="ti ti-map-pin" aria-hidden="true"></i> ${m.s}</div>
+        <div class="opp-box">
+          <div class="opp-title"><i class="ti ti-building-store" aria-hidden="true"></i>Oportunidades comerciales GHL</div>
+          <div class="opp-items">${tagsHtml}</div>
+        </div>
+        ${election?'<div class="sede-t" style="margin-top:6px">Segunda vuelta presidencial en Colombia. Validar estrategias comerciales considerando posibles restricciones de Ley Seca.</div>':''}<div class="channels">${m.ch.map(c=>`<span class="${chCls(c)}">${c}</span>`).join('')}</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+render();
+</script>
